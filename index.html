@@ -1,0 +1,278 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>News Aggregator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2c3e50;
+    }
+    #controls {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    select {
+      padding: 10px;
+      font-size: 16px;
+    }
+    .spinner {
+      text-align: center;
+      margin: 20px;
+      display: none;
+    }
+    .error {
+      color: red;
+      text-align: center;
+      margin: 10px;
+    }
+    .news-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .card {
+      background: white;
+      width: 300px;
+      border-radius: 8px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 15px;
+    }
+    .card-content h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+    .card-content p {
+      font-size: 14px;
+      color: #555;
+    }
+    .card-content a {
+      display: block;
+      margin-top: 10px;
+      color: #2980b9;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>News Aggregator</h1>
+  <div id="controls">
+    <select id="categorySelect">
+      <option value="">Top Headlines</option>
+      <option value="technology">Technology</option>
+      <option value="sports">Sports</option>
+      <option value="business">Business</option>
+      <option value="health">Health</option>
+      <option value="science">Science</option>
+      <option value="entertainment">Entertainment</option>
+    </select>
+  </div>
+  <div class="spinner" id="spinner">🔄 Loading news...</div>
+  <div class="error" id="errorMsg"></div>
+  <div class="news-container" id="newsContainer"></div>
+
+  <script>
+    const apiKey = 'YOUR_API_KEY'; // Replace with your NewsAPI key
+    const newsContainer = document.getElementById('newsContainer');
+    const spinner = document.getElementById('spinner');
+    const errorMsg = document.getElementById('errorMsg');
+    const categorySelect = document.getElementById('categorySelect');
+
+    function showSpinner(show) {
+      spinner.style.display = show ? 'block' : 'none';
+    }
+
+    function fetchTopHeadlines() {
+      showSpinner(true);
+      fetch(`https://newsapi.org/v2/top-headlines?country=in&apiKey=${apiKey}`)
+        .then(res => {
+          if (!res.ok) throw new Error('API error or quota exceeded');
+          return res.json();
+        })
+        .then(data => {
+          showSpinner(false);
+          renderNews(data.articles);
+          errorMsg.textContent = '';
+        })
+        .catch(err => {
+          showSpinner(false);
+          errorMsg.textContent = `Error: ${err.message}`;
+        });
+    }
+
+    async function fetchByCategory(category) {
+      showSpinner(true);
+      try {
+        const res = await fetch(`https://newsapi.org/v2/top-headlines?country=in&category=${category}&apiKey=${apiKey}`);
+        if (!res.ok) throw new Error('Invalid API key or quota exceeded');
+        const data = await res.json();
+        renderNews(data.articles);
+        errorMsg.textContent = '';
+      } catch (err) {
+        errorMsg.textContent = `Error: ${err.message}`;
+      } finally {
+        showSpinner(false);
+      }
+    }
+
+    function renderNews(articles) {
+      newsContainer.innerHTML = '';
+      articles.forEach(article => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+          <img src="${article.urlToImage || 'https://via.placeholder.com/300x180'}" alt="News Image" />
+          <div class="card-content">
+            <h3>${article.title}</h3>
+            <p>${article.description || 'No description available.'}</p>
+            <a href="${article.url}" target="_blank">Read more</a>
+          </div>
+        `;
+        newsContainer.appendChild(card);
+      });
+    }
+
+    categorySelect.addEventListener('change', () => {
+      const category = categorySelect.value;
+      sessionStorage.setItem('lastCategory', category);
+      if (category) {
+        fetchByCategory(category);
+      } else {
+        fetchTopHeadlines();
+      }
+    });
+
+    // Load last selected category
+    window.onload = () => {
+      const savedCategory = sessionStorage.getItem('lastCategory');
+      if (savedCategory) {
+        categorySelect.value = savedCategory;
+        fetchByCategory(savedCategory);
+      } else {
+        fetchTopHeadlines();
+      }
+    };
+  </script>
+</body>
+</html> -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>News Aggregator</title>
+  <style>
+    body { background: #f2f3f5; font-family: Arial, sans-serif; }
+    h1 { text-align: center; margin-top: 30px; color: #2d3e50; }
+    .news-container { max-width: 650px; background: #fff; margin: 40px auto; padding: 18px; border-radius: 9px; }
+    select { font-size: 1em; margin: 14px; padding: 6px; }
+    .error { color: #c0392b; text-align: center; }
+    ul { list-style: none; padding: 0; }
+    li { margin-bottom: 18px; border-bottom: 1px solid #d7dadb; padding-bottom: 8px; }
+    a { color: #00796b; font-weight: bold; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <h1>News Aggregator</h1>
+  <div class="news-container">
+    <select id="category" onchange="fetchNews()">
+      <option value="technology">Technology</option>
+      <option value="business">Business</option>
+      <option value="sports">Sports</option>
+      <option value="science">Science</option>
+      <option value="entertainment">Entertainment</option>
+    </select>
+    <div class="error" id="errorMsg"></div>
+    <ul id="newsList"></ul>
+  </div>
+  <script>
+    const API_KEY = 'f69318cf04d047dcba75cbb52dcd7ee5';
+
+    function showError(msg) {
+      document.getElementById('errorMsg').textContent = msg;
+    }
+    function clearError() {
+      document.getElementById('errorMsg').textContent = '';
+    }
+    function renderNews(articles) {
+      const newsList = document.getElementById('newsList');
+      newsList.innerHTML = '';
+      articles.forEach(article => {
+        const li = document.createElement('li');
+        li.innerHTML = `<a href="${article.url}" target="_blank">${article.title}</a> <br/>
+                        <small>${article.source.name}</small>`;
+        newsList.appendChild(li);
+      });
+    }
+    async function fetchNews() {
+      clearError();
+      document.getElementById('newsList').innerHTML = 'Loading...';
+      const category = document.getElementById('category').value;
+      try {
+        const url = `https://newsapi.org/v2/top-headlines?country=us&category=${category}&pageSize=7&apiKey=${API_KEY}`;
+        const response = await fetch(url);
+        const data = await response.json();
+        if (data.status !== "ok") {
+          throw new Error(data.message || "Failed to fetch news");
+        }
+        renderNews(data.articles);
+      } catch (err) {
+        showError("Error: " + err.message);
+        document.getElementById('newsList').innerHTML = '';
+      }
+    }
+    fetchNews(); // load news on first load
+  </script>
+</body>
+</html>
